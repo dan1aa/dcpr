@@ -4,7 +4,7 @@ This is small `NestJS + React.js + Next.js + PostgreSQL` project, the purpose is
 ## Init
 To start the project:
 - Run `npm run start:dev` inside `/api`
-- Run `npm start dev` inside `/web`
+- Run `npm run dev` inside `/web`
 - Configure `.env` file with `DATABASE_URL`, `PORT` and `CORS_ORIGIN`
 
 ## DB Configure
