@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProduct } from '@/lib/api';
 import { formatPrice } from '@/lib/shared';
+import { Suspense } from 'react';
 
+export type ProductParams = Promise<{ id: string }>;
 
-export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+async function Component({ params }: { params: ProductParams }) {
   const { id } = await params;
   const product = await getProduct(id);
   if (!product) notFound();
@@ -19,4 +21,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <p>{product.stock > 0 ? `In stock: ${product.stock}` : 'No items left'}</p>
     </main>
   );
+}
+
+export default function ProductPage({ params }: {params: ProductParams}) {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Component params={params} />
+    </Suspense>
+  )
 }
